@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinetul clientului — RVG Construct</title>
+<meta name="description" content="Urmărește online cum avansează reparația ta: etape, poze de pe șantier, tranșe și documente.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cabinet.css">
+</head>
+<body>
+
+<header class="header is-solid" id="top">
+  <div class="container header__inner">
+    <a href="./" class="logo" aria-label="RVG Construct — acasă">
+      <img src="img/logo.png" alt="RVG Construct" width="455" height="208">
+    </a>
+    <nav class="nav" id="nav" aria-label="Meniu principal">
+      <a href="index.html#servicii">Servicii</a>
+      <a href="index.html#preturi">Prețuri</a>
+      <a href="index.html#proiecte">Proiecte</a>
+      <a href="index.html#proces">Cum lucrăm</a>
+      <a href="index.html#despre">Despre</a>
+      <a href="index.html#contact">Contacte</a>
+      <a href="obiect.html" class="nav__cab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Cabinet client</a>
+    </nav>
+    <div class="header__actions">
+      <div class="lang"><a href="#" class="is-active">RO</a><a href="#">RU</a></div>
+      <a href="tel:+37368266226" class="header__phone">068 266 226</a>
+      <a href="index.html#calculator" class="btn btn--accent btn--sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></svg>Află costul</a>
+      <button class="burger" id="burger" aria-label="Deschide meniul" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="cab">
+
+<!-- LOGIN -->
+<section class="cab-login" id="cab-login">
+  <div class="cab-login__bg" aria-hidden="true"></div>
+  <div class="container cab-login__inner">
+    <div class="cab-login__intro">
+      <p class="eyebrow eyebrow--light">Cabinetul clientului</p>
+      <h1>Urmărește reparația ta, oriunde te-ai afla</h1>
+      <p>Etapa curentă, poze de pe șantier, tranșe și documente — într-un singur loc. Accesul îl primești la semnarea contractului.</p>
+      <ul class="cab-login__feat">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Rapoarte foto de la diriginte, pe fiecare etapă</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Termen de predare actualizat în timp real</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Acces privat, confirmat pe telefonul tău</li>
+      </ul>
+    </div>
+
+    <div class="cab-card" aria-live="polite">
+      <form class="cab-step" id="step-code" novalidate>
+        <span class="cab-card__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h2>Intră în cabinet</h2>
+        <p class="cab-card__lead">Introdu codul de proiect din contract și numărul de telefon.</p>
+        <label class="cab-field">Cod de proiect
+          <input id="f-code" name="code" placeholder="RVG-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="13" required>
+        </label>
+        <label class="cab-field">Telefon din contract
+          <span class="cab-phone"><span>+373</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="68 266 226" autocomplete="tel-national" required></span>
+        </label>
+        <p class="cab-err" id="err-code" hidden></p>
+        <button class="btn btn--accent" type="submit">Primește codul de confirmare</button>
+        <p class="cab-demo">Demo: cod <button type="button" class="cab-chip" data-fill>RVG-7K4M-92QX</button> și orice număr de telefon.</p>
+      </form>
+
+      <form class="cab-step" id="step-otp" hidden novalidate>
+        <button type="button" class="cab-back" data-back>← Înapoi</button>
+        <span class="cab-card__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3 2 11l7 2 2 7 4-5 5 4z"/><path d="m9 13 13-10"/></svg></span>
+        <h2>Introdu codul primit</h2>
+        <p class="cab-card__lead">Ți-am trimis un cod din 6 cifre pe WhatsApp / Telegram la <strong id="otp-phone"></strong>.</p>
+        <div class="otp" id="otp"><input inputmode="numeric" maxlength="1" aria-label="Cifra 1"><input inputmode="numeric" maxlength="1" aria-label="Cifra 2"><input inputmode="numeric" maxlength="1" aria-label="Cifra 3"><input inputmode="numeric" maxlength="1" aria-label="Cifra 4"><input inputmode="numeric" maxlength="1" aria-label="Cifra 5"><input inputmode="numeric" maxlength="1" aria-label="Cifra 6"></div>
+        <p class="cab-err" id="err-otp" hidden></p>
+        <label class="check cab-remember"><input type="checkbox" id="f-remember" checked> Ține-mă minte pe acest dispozitiv (30 de zile)</label>
+        <button class="btn btn--accent" type="submit">Confirmă</button>
+        <p class="cab-demo">Demo: codul este <button type="button" class="cab-chip" data-otp>123456</button> · <button type="button" class="cab-link" data-resend>Retrimite codul</button> <span id="resend-t"></span></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="cab-dash" id="cab-dash" hidden>
+  <div class="cab-top">
+    <div class="container cab-top__inner">
+      <div>
+        <p class="eyebrow eyebrow--light">Obiectul tău · RVG-7K4M-92QX</p>
+        <h1>Apartament 3 odăi, 86 m²</h1>
+        <p class="cab-top__meta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Chișinău, sect. Centru · Pachet Confort · Start: 3 octombrie 2026</p>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" data-logout><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Ieșire</button>
+    </div>
+    <div class="container cab-kpis">
+      <div class="kpi kpi--ring">
+        <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__val" style="--p:58"/></svg>
+        <div><strong><span data-count="58">58</span>%</strong><span>realizat</span></div>
+      </div>
+      <div class="kpi"><span>Etapa curentă</span><strong>Gips-carton și tavane</strong><em>4 din 6</em></div>
+      <div class="kpi"><span>Predare estimată</span><strong>30 ianuarie 2027</strong><em class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conform graficului</em></div>
+      <div class="kpi"><span>Achitat</span><strong>11 000 € <small>din 22 000 €</small></strong><div class="bar"><i style="--w:50%"></i></div></div>
+    </div>
+  </div>
+
+  <div class="container cab-grid">
+    <div class="cab-col">
+      <section class="cab-box">
+        <div class="cab-box__head"><h2>Jurnalul șantierului</h2><span class="cab-pill">Actualizat azi, 18:40</span></div>
+        <div class="feed">
+          <article class="feed__item">
+            <header><span class="feed__av">AM</span><div><strong>Alexandru M.</strong><span>Diriginte de șantier · 28 nov 2026</span></div><span class="feed__tag">Gips-carton și tavane</span></header>
+            <p>Am montat structura tavanului pe două niveluri în living și am trecut cablurile pentru iluminatul ascuns. Mâine începem plăcile.</p>
+            <div class="feed__gal feed__gal--3"><button type="button" class="feed__ph" data-lb="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=65&auto=format" data-cap="Gips-carton și tavane · 28 nov 2026"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=500&q=65&auto=format" alt="" loading="lazy"></button><button type="button" class="feed__ph" data-lb="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=1400&q=65&auto=format" data-cap="Gips-carton și tavane · 28 nov 2026"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=500&q=65&auto=format" alt="" loading="lazy"></button><button type="button" class="feed__ph" data-lb="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=65&auto=format" data-cap="Gips-carton și tavane · 28 nov 2026"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=65&auto=format" alt="" loading="lazy"></button></div>
+          </article>
+<article class="feed__item">
+            <header><span class="feed__av">AM</span><div><strong>Alexandru M.</strong><span>Diriginte de șantier · 20 nov 2026</span></div><span class="feed__tag">Tencuieli și șapă — finalizat</span></header>
+            <p>Șapa s-a uscat, umiditatea e în normă (am măsurat). Etapa e închisă, actul de recepție e în Documente.</p>
+            <div class="feed__gal feed__gal--2"><button type="button" class="feed__ph" data-lb="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=1400&q=65&auto=format" data-cap="Tencuieli și șapă — finalizat · 20 nov 2026"><img src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=500&q=65&auto=format" alt="" loading="lazy"></button><button type="button" class="feed__ph" data-lb="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1400&q=65&auto=format" data-cap="Tencuieli și șapă — finalizat · 20 nov 2026"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=500&q=65&auto=format" alt="" loading="lazy"></button></div>
+          </article>
+<article class="feed__item">
+            <header><span class="feed__av">AM</span><div><strong>Alexandru M.</strong><span>Diriginte de șantier · 30 oct 2026</span></div><span class="feed__tag">Instalații — finalizat</span></header>
+            <p>Am testat toate circuitele electrice și am făcut proba de presiune pe țevi. Totul în normă, actul de recepție e în Documente.</p>
+            <div class="feed__gal feed__gal--1"><button type="button" class="feed__ph" data-lb="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1400&q=65&auto=format" data-cap="Instalații — finalizat · 30 oct 2026"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&q=65&auto=format" alt="" loading="lazy"></button></div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+
+    <aside class="cab-col">
+      <section class="cab-box">
+        <div class="cab-box__head"><h2>Etape</h2></div>
+        <ol class="steps-v"><li class="st st--done"><span class="st__dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Demolare și pregătire</strong><span>3–10 oct</span></div></li><li class="st st--done"><span class="st__dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Instalații electrice și sanitare</strong><span>11–31 oct</span></div></li><li class="st st--done"><span class="st__dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Tencuieli și șapă</strong><span>1–20 nov</span></div></li><li class="st st--current"><span class="st__dot"></span><div><strong>Gips-carton și tavane</strong><span>21 nov – 12 dec</span></div><em>În lucru</em></li><li class="st st--todo"><span class="st__dot"></span><div><strong>Teracotă și finisaje</strong><span>13 dec – 15 ian</span></div></li><li class="st st--todo"><span class="st__dot"></span><div><strong>Montaj final și predare</strong><span>16 – 30 ian</span></div></li></ol>
+      </section>
+
+      <section class="cab-box cab-box--dark">
+        <div class="cab-person">
+          <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=200&q=65&auto=format" alt="" loading="lazy">
+          <div><strong>Alexandru M.</strong><span>Dirigintele tău de șantier</span></div>
+        </div>
+        <div class="cab-person__actions">
+          <a class="btn btn--accent btn--sm" href="tel:+37368266226"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Sună</a>
+          <a class="btn btn--ghost btn--sm" href="https://wa.me/37368266226" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </section>
+
+      <section class="cab-box">
+        <div class="cab-box__head"><h2>Tranșe de plată</h2></div>
+        <ul class="pays"><li class="pay pay--paid"><div><strong>Avans — la semnarea contractului</strong><span>1 oct</span></div><b>6 000 €</b><em>Achitat</em></li><li class="pay pay--paid"><div><strong>Tranșa 2 — după instalații</strong><span>1 nov</span></div><b>5 000 €</b><em>Achitat</em></li><li class="pay pay--due"><div><strong>Tranșa 3 — după gips-carton</strong><span>~12 dec</span></div><b>5 000 €</b><em>Urmează</em></li><li class="pay pay--todo"><div><strong>Tranșa 4 — după finisaje</strong><span>~15 ian</span></div><b>4 000 €</b><em>Planificat</em></li><li class="pay pay--todo"><div><strong>Final — la predare</strong><span>~30 ian</span></div><b>2 000 €</b><em>Planificat</em></li></ul>
+      </section>
+
+      <section class="cab-box">
+        <div class="cab-box__head"><h2>Documente</h2></div>
+        <ul class="docs"><li><a href="#" class="doc" data-demo><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><strong>Contract de antrepriză nr. 214/2026</strong><span>PDF · 1,2 MB</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a></li><li><a href="#" class="doc" data-demo><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><strong>Deviz detaliat — versiunea finală</strong><span>PDF · 860 KB</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a></li><li><a href="#" class="doc" data-demo><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><strong>Grafic de execuție</strong><span>PDF · 240 KB</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a></li><li><a href="#" class="doc" data-demo><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><strong>Act recepție — instalații</strong><span>PDF · 410 KB</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a></li><li><a href="#" class="doc" data-demo><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><strong>Act recepție — tencuieli și șapă</strong><span>PDF · 390 KB</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a></li></ul>
+      </section>
+
+      <label class="cab-notify"><input type="checkbox" checked> <span>Anunță-mă pe Telegram / WhatsApp la fiecare etapă nouă</span></label>
+    </aside>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Poză">
+  <button type="button" class="vmodal__close" data-lbclose aria-label="Închide"></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><a href="./" class="logo logo--light"><img src="img/logo.png" alt="RVG Construct" width="455" height="208" loading="lazy"></a><p>Reparație interioară la cheie în Chișinău din 2005.</p></div>
+    <nav><a href="index.html#servicii">Servicii</a><a href="index.html#preturi">Prețuri</a><a href="index.html#proiecte">Proiecte</a><a href="index.html#faq">Întrebări</a><a href="obiect.html">Cabinet client</a></nav>
+    <div><a href="tel:+37368266226">068 266 226</a><br><a href="mailto:rvgconstruct.md@gmail.com">rvgconstruct.md@gmail.com</a><br>Chișinău, Moldova</div>
+  </div>
+  <div class="container footer__copy footer__legal">
+    <span>© 2026 RVG Construct SRL. Toate drepturile rezervate.</span>
+    <nav aria-label="Legal"><a href="termeni.html">Termeni și condiții</a><a href="confidentialitate.html">Politica de confidențialitate</a><button type="button" data-cookie-settings>Setări cookie</button></nav>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+37368266226"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Sună</a>
+  <a href="https://wa.me/37368266226" target="_blank" rel="noopener"><svg class="ic ic--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.5a9.45 9.45 0 0 0-8.1 14.33L2.75 21.25l4.53-1.17A9.45 9.45 0 1 0 12.04 2.5zm0 17.3a7.84 7.84 0 0 1-4-1.1l-.29-.17-2.69.7.72-2.62-.19-.3a7.85 7.85 0 1 1 6.45 3.5zm4.3-5.88c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06a6.43 6.43 0 0 1-1.9-1.17 7.12 7.12 0 0 1-1.31-1.63c-.14-.24 0-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46a.88.88 0 0 0-.64.3 2.68 2.68 0 0 0-.84 2c0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28z"/></svg>WhatsApp</a>
+  <a href="index.html#calculator" class="is-accent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h4"/></svg>Află costul</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js" defer></script>
+<script src="js/cookies.js" defer></script>
+<script src="js/cabinet.js" defer></script>
+</body>
+</html>
